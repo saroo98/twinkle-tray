@@ -225,7 +225,8 @@ const BrightnessPanel = memo(function BrightnessPanel() {
   const nightLightCommitTimer = useRef(null)
   const nightLightLastPreviewAt = useRef(0)
 
-  const NIGHT_LIGHT_PREVIEW_MS = 100
+  // One write per frame, so the screen follows the thumb like Windows' own slider.
+  const NIGHT_LIGHT_PREVIEW_MS = 16
   const NIGHT_LIGHT_IDLE_COMMIT_MS = 600
   // Windows needs to observe the preview flag long enough to apply the new
   // temperature. On commit we re-assert a fresh preview and hold it for this
